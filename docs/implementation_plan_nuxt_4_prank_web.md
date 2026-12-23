@@ -206,30 +206,27 @@ Quản lý bằng `usePrankEngine.ts` với 4 trạng thái: `BAIT` → `GLITCH`
 
 ### Phase 1: Hạ tầng & Dữ liệu cốt lõi
 - [x] Khởi tạo project Nuxt 4 (`moment-drop` — đã có sẵn `nuxt ^4.7.1`, `vue ^3.5.46`).
-- [ ] Cài đặt Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`), cấu hình `nuxt.config.ts` và `app/assets/css/main.css`.
-- [ ] Xây dựng `server/api/recon.get.ts` (đọc Vercel headers, format IPv6, `Cache-Control: no-store`, fallback localhost).
-- [ ] Xây dựng `usePayloadCodec.ts` (compact array + XOR obfuscation + Base64URL UTF-8 + giới hạn độ dài + unit test nhỏ xác minh encode/decode tiếng Việt & input lỗi).
-- [ ] Xây dựng `useDeviceDetect.ts` (UA + Client Hints + iPadOS touch detection + fallback khi không có Battery API).
-- [ ] Thiết lập route `app/pages/s/[code].vue` với Dynamic `useSeoMeta()` dùng **absolute URL** cho `og:image`.
+- [x] Cài đặt Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`), cấu hình `nuxt.config.ts` và `app/assets/css/main.css`.
+- [x] Xây dựng `server/api/recon.get.ts` (đọc Vercel headers, format IPv6, `Cache-Control: no-store`, fallback localhost).
+- [x] Xây dựng `usePayloadCodec.ts` (compact array + XOR obfuscation + Base64URL UTF-8 + giới hạn độ dài + unit test nhỏ xác minh encode/decode tiếng Việt & input lỗi).
+- [x] Xây dựng `useDeviceDetect.ts` (UA + Client Hints + iPadOS touch detection + fallback khi không có Battery API).
+- [x] Thiết lập route `app/pages/s/[code].vue` với Dynamic `useSeoMeta()` dùng **absolute URL** cho `og:image`.
 
 ### Phase 2: Engine Âm thanh, Hiệu ứng & Soft-Lock
-- [ ] Xây dựng `useSoundEngine.ts` bằng Web Audio API (sync unlock trong click, volume cap `<= 0.35`, ramp chống tiếng pop, static/beep/alarm/reveal chime).
-- [ ] Xây dựng `useSoftLock.ts` (best-effort fullscreen, 1-step history trap có cleanup, keyboard/touch lock thực tế, Kill Switch PC & Mobile).
-- [ ] Viết `effects.css` (glitch `< 3Hz`, screen-shake, CRT scanline) và tạo `GlitchOverlay.vue`, `RogueCursor.vue`, `GhostTouches.vue`, `FakeTerminal.vue`.
+- [x] Xây dựng `useSoundEngine.ts` bằng Web Audio API (sync unlock trong click, volume cap `<= 0.35`, ramp chống tiếng pop, static/beep/alarm/reveal chime).
+- [x] Xây dựng `useSoftLock.ts` (best-effort fullscreen, 1-step history trap có cleanup, keyboard/touch lock thực tế, Kill Switch PC & Mobile).
+- [x] Viết `effects.css` (glitch `< 3Hz`, screen-shake, CRT scanline) và tạo `GlitchOverlay.vue`, `RogueCursor.vue`, `GhostTouches.vue`, `FakeTerminal.vue`.
 
 ### Phase 3: 4 Giai đoạn & Giao diện OS-Aware
-- [ ] Xây dựng `usePrankEngine.ts` (State Machine 4 bước, hỗ trợ 3 mức thời lượng, đếm `panicClicks`, cleanup timer tuyệt đối).
-- [ ] Tạo các component mồi nhử (`BaitPhotoAlbum`, `BaitLuckyGift`, `BaitBreakingNews`, và `BaitSecretMsg` nếu chốt).
-- [ ] Tạo 3 component Hijack (`HijackIOS`, `HijackAndroid`, `HijackDesktop` gồm cả Windows BSOD + macOS Kernel Panic).
-- [ ] Tạo `RevealScreen.vue` (lời nhắn cá nhân + panic stats + nút boomerang troll ngược).
+- [x] Xây dựng `usePrankEngine.ts` (State Machine 4 bước, hỗ trợ 3 mức thời lượng, đếm `panicClicks`, cleanup timer tuyệt đối).
+- [x] Tạo các component mồi nhử (`BaitPhotoAlbum`, `BaitLuckyGift`, `BaitBreakingNews`, và `BaitSecretMsg`).
+- [x] Tạo 3 component Hijack (`HijackIOS`, `HijackAndroid`, `HijackDesktop` gồm cả Windows BSOD + macOS Kernel Panic).
+- [x] Tạo `RevealScreen.vue` (lời nhắn cá nhân + panic stats + nút boomerang troll ngược).
 
 ### Phase 4: Trang Tạo Link, Tài sản OG & Kiểm thử Chéo thiết bị
-- [ ] Xây dựng `app/pages/index.vue` (form + chip mẫu câu + chia sẻ nhanh + chế độ `?preview=1` + disclaimer).
-- [ ] Tạo bộ ảnh thumbnail chuẩn `1200x630` trong `public/og/`.
-- [ ] Kiểm thử thực tế trên:
-  * Chrome Desktop (Windows/macOS) — kiểm tra `RogueCursor`, Fullscreen, Kill Switch `Space`.
-  * iPhone Safari **và Zalo/Messenger iOS WebView** — kiểm tra `100dvh`, `safe-area`, âm thanh khi bật/tắt nút gạt im lặng, fallback không có Battery/Vibrate.
-  * Android Chrome **và Zalo/Messenger Android WebView** — kiểm tra rung, fullscreen fallback, nút Back.
+- [x] Xây dựng `app/pages/index.vue` (form + chip mẫu câu + chia sẻ nhanh + chế độ `?preview=1` + disclaimer).
+- [x] Tạo bộ ảnh thumbnail chuẩn `1200x630` trong `public/og/`.
+- [ ] Kiểm thử tương tác trên trình duyệt & thiết bị thật (Chrome Desktop, Safari iOS, Zalo/Messenger iOS & Android WebView).
 
 ### Phase 5: Deploy & Xác minh Production trên Vercel
 - [ ] Push code lên GitHub và deploy Vercel.

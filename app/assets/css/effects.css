@@ -1,0 +1,92 @@
+/* Safe (<3Hz) GPU-accelerated glitch, shake, and CRT scanline keyframes */
+
+@keyframes md-screen-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.3deg);
+  }
+  40% {
+    transform: translate3d(4px, -3px, 0) rotate(0.3deg);
+  }
+  60% {
+    transform: translate3d(-3px, -2px, 0) rotate(-0.2deg);
+  }
+  80% {
+    transform: translate3d(3px, 3px, 0) rotate(0.2deg);
+  }
+}
+
+@keyframes md-rgb-tear {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+    opacity: 0.75;
+  }
+  25% {
+    transform: translate3d(-6px, 0, 0) skewX(-2deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(8px, 0, 0) skewX(3deg);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translate3d(-4px, 0, 0) skewX(-1deg);
+    opacity: 0.95;
+  }
+}
+
+/* Strictly <= 2 pulses/sec (0.5s+ per pulse) for WCAG 2.3.1 photosensitivity safety */
+@keyframes md-safe-blackout {
+  0%, 35%, 100% {
+    opacity: 0;
+  }
+  40%, 52% {
+    opacity: 0.88;
+  }
+  75%, 85% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes md-ghost-ripple {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.4);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(2.1);
+    opacity: 0;
+  }
+}
+
+.md-shake {
+  animation: md-screen-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  will-change: transform;
+}
+
+.md-rgb-tear {
+  animation: md-rgb-tear 0.45s steps(2, end) infinite;
+  will-change: transform, opacity;
+}
+
+.md-safe-blackout {
+  animation: md-safe-blackout 1.4s ease-in-out forwards;
+  will-change: opacity;
+}
+
+.md-ghost-ripple {
+  animation: md-ghost-ripple 0.75s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.md-crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+}
